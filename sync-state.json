@@ -1,7 +1,7 @@
 {
-  "artifact_id": 15225930957,
-  "digest": "sha256:b5eaae3921afc4dcac28967ee3777b449c2a661c59d6d53e8f41bc8958772932",
-  "checked_at": "2026-11-28T04:24:11+03:00",
+  "artifact_id": 15258883834,
+  "digest": "sha256:09ed94312fa0d08789cc5f4864d74f4d03aa35a5e06cbd165cad3d6b88c5eb11",
+  "checked_at": "2026-11-28T21:22:21+03:00",
   "weeks": {
     "13": {
       "status": "verified",
@@ -21,7 +21,36 @@
       ]
     },
     "14": {
-      "status": "pending"
+      "status": "verified",
+      "checked_lessons": 16,
+      "excluded": 3,
+      "operations": [
+        {
+          "operation": "update",
+          "calendar_id": "c82aa0f6d5d7c5c163e0d9542f25203f7bf38fa393cb00d85c7523e2a94df0f6@group.calendar.google.com",
+          "event_id": "ava5iq6dk8t5uvugn0k0poqcmc",
+          "location": "Б202",
+          "verified": true
+        },
+        {
+          "operation": "update",
+          "calendar_id": "c82aa0f6d5d7c5c163e0d9542f25203f7bf38fa393cb00d85c7523e2a94df0f6@group.calendar.google.com",
+          "event_id": "261e1u6l6chsii1585p8plgvc8",
+          "location": "Б202",
+          "verified": true
+        }
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "window_start": "2026-11-30T00:00:00+03:00",
+      "window_end": "2026-12-07T00:00:00+03:00",
+      "pdf_sha256": "83f2d3b24ddf618bd9b81a63846aff19d7577342ffba4670b6769e57058cd422",
+      "calendar_event_counts": [
+        12,
+        4,
+        0
+      ],
+      "artifact_id": 15258883834
     },
     "15": {
       "status": "pending"
