@@ -1,41 +1,51 @@
-# Sarov schedule fetch
+# Расписание СКТ-225
 
-Hourly transport for MSU Sarov schedule PDFs.
+GitHub Actions ежечасно на 17-й минуте скачивает официальные PDF второго курса магистратуры, извлекает занятия СКТ-225 и публикует проверенный JSON. Запуск вручную доступен в workflow **Fetch Sarov schedule**. Синхронизация Google Calendar выполняется отдельной задачей ChatGPT. [Официальное расписание](https://sarov.msu.ru/raspisanie)
 
-The workflow runs on a GitHub-hosted `ubuntu-latest` runner. It fetches the live page at `https://sarov.msu.ru/raspisanie`, selects the newest semester shown on that page, enters only the `2 курс` block, downloads the published PDF links from that block, writes a manifest, and uploads everything as a short-lived GitHub Actions artifact named `sarov-schedule`.
+## Локальный запуск
 
-PDFs are never committed to git. The artifact retention is 1 day.
-
-## Selection rules
-
-The parser deliberately does **not** scan the whole page for filenames containing `2`.
-
-It:
-
-1. finds all semester headings matching `Осенний/Весенний семестр YYYY/YYYY учебного года`;
-2. selects the newest academic year;
-3. starts collecting links only after the exact `2 курс` marker;
-4. stops when the next course / postgraduate section begins;
-5. accepts only HTTPS PDF URLs on `sarov.msu.ru/sites/default/files/`.
-
-The manifest includes `semester`, `course`, `week_number`, the original `source_url`, file size, and SHA-256 for each PDF.
-
-## Manual test
+Нужен Python 3.11 или новее. В CI используется 3.12. Зависимости — Requests и Beautiful Soup для загрузки, pdfplumber для геометрии PDF и jsonschema для проверки данных.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python fetch_schedule.py
-find output -maxdepth 1 -type f -printf '%f\n'
-cat output/manifest.json
+python process_schedule.py --verify
 ```
 
-## Schedule
+Обе команды принимают `--output PATH` (по умолчанию `output/`). Сборка идёт во временном каталоге. Запуск с ошибкой загрузки или распознавания сохраняет предыдущий результат. Для одновременных локальных запусков указывайте разные каталоги.
 
-The main workflow runs every hour at minute 2 and can also be started manually with `workflow_dispatch`.
+## Обработка
 
-A push that changes the fetcher, tests, requirements, or workflow also runs the same validation/fetch job so parser changes are checked immediately.
+1. Загрузчик находит последний опубликованный семестр, затем ссылки на PDF из раздела `2 курс`. Каждый ответ проверяется по хосту, типу и размеру. Манифест сверяется с набором ссылок HTML, а PDF — по сигнатуре, завершающему указателю, размеру и SHA-256.
+2. Парсер извлекает слова и линии каждой страницы, находит дату, заголовок СКТ-225 и строки времени. Границы каждой ячейки определяются по линиям таблицы. Общая ячейка учитывается, когда её границы явно охватывают колонку СКТ-225. Отдельные строки одного занятия объединяются. Неподтверждённые ячейки получают диагностические записи.
+3. Правила отбора заданы в [rules.json](rules.json). Ключи — шесть исключённых дисциплин, значения — точные варианты написания. Сопоставление нормализует пробелы, кавычки, регистр и известные пометки формата занятия. При изменении условий обновите `version`. Спецсеминар «Параллельные вычисления и анализ алгоритмов» и занятия по нейронным сетям входят в `classes`. НИР и явно указанная практика входят в `practice`. Явно названные встречи входят в `meetings`.
+4. Обработчик валидирует [JSON Schema](schedule.schema.json), ссылки на PDF и страницы, границы и отпечатки недель, время, правила, полноту и согласованность отчётов. Критическая ошибка завершает workflow до публикации.
 
-The matching ChatGPT calendar sync runs after the fetch and stays silent when the artifact is fresh and all calendar changes were imported successfully.
+Координатный разбор, нормализация названий и геометрические регрессии адаптированы из проекта retr0-pm на основе ревизии `7841f5b`. Лицензия заимствованных компонентов включена в [LICENSE.retr0-pm](LICENSE.retr0-pm). [Исходный проект](https://github.com/retr0-pm/sarov-schedule-skt225/tree/7841f5b)
+
+## Выходные данные
+
+Артефакт `sarov-schedule` хранится один день. Он содержит PDF, `raspisanie.html`, `manifest.json`, `schedule.json`, `ambiguities.json`, `validation.json` и каталог `publish/`. В `manifest.json.files` перечислены прямые URL PDF и их SHA-256. Поле `inventory` содержит размеры и SHA-256 всех файлов артефакта, кроме самого манифеста.
+
+Контракт `schedule.json` версии 2 сохраняет списки `weeks`, `events`, `exclusions`, `ambiguities` из исходного проекта. Добавлены границы и отпечаток недели, покрытие, URL, координаты и назначение календаря. `start` и `end` содержат дату, время и смещение ISO 8601 для Europe/Moscow. Отсутствующие преподаватель и аудитория обозначаются `null`. `bbox` хранит `[x0, x1, top, bottom]` в пунктах PDF от верхнего края страницы. У неоднозначности без определённой страницы, ячейки или времени соответствующие поля равны `null`.
+
+- `week_id` — даты начала и конца из заголовка PDF через `/`. `window_start` и `window_end` — полуоткрытое календарное окно от полуночи первого дня до полуночи после последнего.
+- `source_id` — префикс `skt225-` и первые 24 шестнадцатеричных символа SHA-256 от массива группы, нормализованного семестра, `week_id`, нормализованного названия и порядкового номера данной дисциплины в неделе. Номер присваивается в порядке начала, окончания и локатора ячейки. Правка преподавателя, аудитории и сдвиг, сохраняющий порядок повторов внутри недели, не меняют идентификатор. При перестановке повторов, переносе между неделями или изменении границ недели необходима календарная сверка с учётом времени и названия.
+- `week.fingerprint` — SHA-256 от версий схемы и правил, полей недели, SHA-256 исходного PDF, покрытых интервалов, занятий, исключений и неоднозначностей. Время скачивания и номер запуска не участвуют. При смене версии правил отпечатки меняются для всех недель. Каноническая сериализация для идентификаторов и отпечатков — компактный JSON с отсортированными ключами, UTF-8, завершающий LF.
+- `validation.status = "passed"` означает успешную проверку формата и семантики. Статус распознавания `ambiguous` означает, что известны непрочитанные участки. Проверенные занятия других ячеек входят в `events`.
+- `week.safe_for_deletions` разрешает рассматривать удаления только при полном покрытии диапазона из PDF и отсутствии неоднозначностей. Удаление допустимо для управляемого события, целиком расположенного в одном из `week.coverage` и отсутствующего после полной календарной сверки. Участки вне таблицы и события без признаков управления исключены из удаления.
+
+## Публикация и ChatGPT
+
+После публикации артефакта workflow обновляет ветку `schedule-data` одним Git-коммитом. Для проверок ветки разработки используется отдельная `schedule-data-preview`. Коммит содержит `index.json`, `weeks/ДАТА.json`, `manifest.json` и `validation.json`. HTML, PDF и контрольная точка календаря в ветки данных не копируются. В индекс встроен отчёт о проверке. Он связывает запись недели (`path`, `fingerprint`, `sha256`) с её файлом.
+
+Получите SHA вершины ветки через GitHub API или коннектор. Читайте `index.json` и нужный `weeks/…json` по одному SHA и сверяйте `snapshot_id`. Для примера путь запроса REST API — `/repos/surious-type/sarov-schedule-fetch/contents/index.json?ref=SHA`. Манифест использует пути артефакта, поэтому его записи вида `publish/weeks/…json` лежат в ветке в корне `weeks/`.
+
+Промпт автоматизации находится в [docs/chatgpt-calendar-sync-prompt.md](docs/chatgpt-calendar-sync-prompt.md). Локальная копия с реальными ID хранится в игнорируемом `docs/chatgpt-calendar-sync-prompt.local.md`. Просроченный снимок (старше 24 часов) использовать нельзя. За запуск задача сверяет одну неделю. При обновлении контрольной точки она добавляет `processed_weeks[week_id]` в `sync-state.json`, сохраняя подтверждённые записи старого формата. GitHub Actions не редактирует `sync-state.json` или исторический `.automation/skt225-sync-state.json`.
+
+## Ограничения
+
+Парсер рассчитан на текстовые PDF, где расписание дня представлено одной таблицей с шестью пронумерованными строками. Новый макет, продолжение таблицы на другой странице или PDF без текстового слоя могут требовать доработки парсера. При отсутствии подтверждённой таблицы во всём PDF сборка останавливается. При неизвестном диапазоне дат или неполном покрытии недели удаление блокируется. Отдельные занятия, напечатанные в одной строке времени, используют время этой строки, если в ячейке отсутствует явное уточнение начала.

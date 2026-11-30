@@ -5,9 +5,18 @@ on:
   schedule:
     - cron: "17 * * * *"
   push:
+    branches: [main, codex/automatic-schedule-processing]
+    paths:
+      - "*.py"
+      - "*.json"
+      - "requirements.txt"
+      - "tests/**"
+      - ".github/workflows/fetch.yml"
+  pull_request:
     branches: [main]
     paths:
-      - "fetch_schedule.py"
+      - "*.py"
+      - "*.json"
       - "requirements.txt"
       - "tests/**"
       - ".github/workflows/fetch.yml"
@@ -16,36 +25,39 @@ permissions:
   contents: read
 
 concurrency:
-  group: sarov-schedule-fetch
-  cancel-in-progress: true
+  group: sarov-schedule-fetch-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        run: |
-          python3 -m venv .venv
-          . .venv/bin/activate
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
 
-      - name: Run parser tests
-        run: |
-          . .venv/bin/activate
-          python -m unittest discover -s tests -v
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
 
-      - name: Fetch live schedule
-        run: |
-          . .venv/bin/activate
-          python fetch_schedule.py
+      - name: Run offline regression tests
+        run: python -m unittest discover -s tests -v
 
-      - name: Upload short-lived artifact
+      - name: Download, recognize and validate all official PDFs
+        run: python fetch_schedule.py
+
+      - name: Verify artifact inventory and checksums
+        run: python process_schedule.py --verify
+
+      - name: Upload checked artifact
         uses: actions/upload-artifact@v4
         with:
           name: sarov-schedule
@@ -53,3 +65,50 @@ jobs:
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
+
+  publish:
+    needs: fetch
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/automatic-schedule-processing')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get the verified snapshot
+        uses: actions/download-artifact@v4
+        with:
+          name: sarov-schedule
+          path: output
+
+      - name: Publish one Git commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=schedule-data
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            branch=schedule-data-preview
+          fi
+          ref="refs/heads/$branch"
+          parent=()
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          else
+            status=$?
+            if [[ "$status" != 2 ]]; then exit "$status"; fi
+          fi
+          snapshot="$(mktemp -d)"
+          cp -R output/publish/. "$snapshot/"
+          cp output/{manifest,validation}.json "$snapshot/"
+          export GIT_INDEX_FILE="$snapshot.index"
+          tree="$(cd "$snapshot" && git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$snapshot" add -A &&
+            git --git-dir="$GITHUB_WORKSPACE/.git" write-tree)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit="$(git commit-tree "$tree" "${parent[@]}" -m "Schedule snapshot for run $GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT")"
+          git push origin "$commit:$ref"

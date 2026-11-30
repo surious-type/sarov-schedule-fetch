@@ -2,3 +2,5 @@
 __pycache__/
 output/
 *.pyc
+
+/docs/chatgpt-calendar-sync-prompt.local.md
