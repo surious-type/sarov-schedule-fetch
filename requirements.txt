@@ -1,2 +1,4 @@
 requests==2.32.5
 beautifulsoup4==4.13.5
+pdfplumber==0.11.11
+jsonschema[format]==4.26.0

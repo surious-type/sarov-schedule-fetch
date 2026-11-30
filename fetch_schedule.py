@@ -1,20 +1,21 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import re
-import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 BASE = "https://sarov.msu.ru"
 SCHEDULE_URL = f"{BASE}/raspisanie"
-OUT = Path("output")
 TIMEOUT = 30
+MAX_PAGE_BYTES = 5 * 1024 * 1024
 MAX_PDF_BYTES = 50 * 1024 * 1024
 UA = "sarov-schedule-fetch/1.1 (+https://github.com/surious-type/sarov-schedule-fetch)"
 
@@ -26,7 +27,10 @@ COURSE_RE = re.compile(r"^(\d+)\s*курс$", re.IGNORECASE)
 WEEK_RE = re.compile(r"неделя\s*(\d+)", re.IGNORECASE)
 
 SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": UA, "Accept": "*/*"})
+SESSION.headers.update({"User-Agent": UA, "Accept": "*/*", "Accept-Encoding": "identity"})
+SESSION.mount("https://", HTTPAdapter(max_retries=Retry(
+    total=3, backoff_factor=0.5, status_forcelist=(429, 500, 502, 503, 504),
+)))
 
 
 def normalize_text(value: str) -> str:
@@ -43,6 +47,8 @@ def is_allowed_pdf_url(url: str) -> bool:
     return (
         p.scheme == "https"
         and p.hostname == "sarov.msu.ru"
+        and p.port in (None, 443)
+        and p.username is None
         and p.path.startswith("/sites/default/files/")
         and p.path.lower().endswith(".pdf")
     )
@@ -60,15 +66,15 @@ def week_number(label: str, url: str) -> int | None:
     return None
 
 
-def _semester_markers(soup: BeautifulSoup) -> list[tuple[tuple[int, int], str, NavigableString]]:
-    markers: list[tuple[tuple[int, int], str, NavigableString]] = []
+def _semester_markers(soup: BeautifulSoup) -> list[tuple[tuple[int, int, bool], str, NavigableString]]:
+    markers: list[tuple[tuple[int, int, bool], str, NavigableString]] = []
     for node in soup.find_all(string=True):
         text = normalize_text(str(node))
         m = SEMESTER_RE.search(text)
         if not m:
             continue
         title = normalize_text(m.group(0))
-        markers.append(((int(m.group(2)), int(m.group(3))), title, node))
+        markers.append(((int(m.group(2)), int(m.group(3)), m.group(1).casefold() == "весенний"), title, node))
     return markers
 
 
@@ -150,15 +156,23 @@ def extract_course_pdf_links(page_text: str, course: int = 2) -> tuple[str, list
 
 
 def fetch_bytes(url: str, *, expect_pdf: bool = False) -> tuple[bytes, str]:
-    with SESSION.get(url, timeout=TIMEOUT, allow_redirects=True, stream=True) as r:
+    limit = MAX_PDF_BYTES if expect_pdf else MAX_PAGE_BYTES
+    with SESSION.get(url, timeout=(10, TIMEOUT), stream=True) as r:
         r.raise_for_status()
         final = urlparse(r.url)
-        if final.hostname != "sarov.msu.ru":
+        if final.scheme != "https" or final.hostname != "sarov.msu.ru" or final.port not in (None, 443):
             raise RuntimeError(f"Unexpected redirect host: {final.hostname!r}")
 
-        content_type = r.headers.get("content-type", "")
+        if expect_pdf and not is_allowed_pdf_url(r.url):
+            raise RuntimeError(f"Unexpected PDF redirect: {r.url}")
+        content_type = r.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+        allowed_types = {"application/pdf", "application/octet-stream", "binary/octet-stream"} if expect_pdf else {
+            "text/html", "application/xhtml+xml",
+        }
+        if content_type not in allowed_types:
+            raise RuntimeError(f"Unexpected content type for {url}: {content_type!r}")
         length = r.headers.get("content-length")
-        if length and int(length) > MAX_PDF_BYTES:
+        if length and not 0 < int(length) <= limit:
             raise RuntimeError(f"Upstream object too large: {length} bytes")
 
         chunks: list[bytes] = []
@@ -167,25 +181,24 @@ def fetch_bytes(url: str, *, expect_pdf: bool = False) -> tuple[bytes, str]:
             if not chunk:
                 continue
             total += len(chunk)
-            if expect_pdf and total > MAX_PDF_BYTES:
-                raise RuntimeError(f"PDF exceeds {MAX_PDF_BYTES} bytes")
+            if total > limit:
+                raise RuntimeError(f"Response exceeds {limit} bytes: {url}")
             chunks.append(chunk)
 
         data = b"".join(chunks)
 
-        if expect_pdf and not data.startswith(b"%PDF"):
+        if length and r.headers.get("content-encoding", "identity") == "identity" and len(data) != int(length):
+            raise RuntimeError(f"Incomplete response: {url}")
+        if expect_pdf and not data.startswith(b"%PDF-"):
             raise RuntimeError(f"Not a PDF: {url} (content-type={content_type!r})")
         return data, content_type
 
 
-def main() -> None:
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir(parents=True)
-
+def fetch_to_directory(output: Path) -> dict:
+    output.mkdir(parents=True, exist_ok=True)
     page_bytes, page_ct = fetch_bytes(SCHEDULE_URL)
-    page_text = page_bytes.decode("utf-8", errors="replace")
-    (OUT / "raspisanie.html").write_text(page_text, encoding="utf-8")
+    page_text = page_bytes.decode("utf-8")
+    (output / "raspisanie.html").write_bytes(page_bytes)
 
     semester_title, links = extract_course_pdf_links(page_text, course=2)
 
@@ -197,8 +210,12 @@ def main() -> None:
         safe_name = re.sub(r"[^0-9A-Za-zА-Яа-яЁё._-]+", "_", source_name).strip("_")
         if not safe_name.lower().endswith(".pdf"):
             safe_name += ".pdf"
-        file_name = f"{idx:02d}_{safe_name}"
-        (OUT / file_name).write_bytes(data)
+        prefix = f"{meta['week_number']:02d}" if meta["week_number"] is not None else f"item-{idx:02d}"
+        file_name = f"{prefix}_{safe_name}"
+        path = output / file_name
+        if path.exists():
+            raise RuntimeError(f"Duplicate PDF filename: {file_name}")
+        path.write_bytes(data)
         files.append(
             {
                 "file": file_name,
@@ -220,11 +237,13 @@ def main() -> None:
         "pdf_count": len(files),
         "files": files,
     }
-    (OUT / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    print(json.dumps(manifest, ensure_ascii=False, indent=2))
+    return manifest
+
+
+def main() -> None:
+    from process_schedule import main as process
+
+    process()
 
 
 if __name__ == "__main__":

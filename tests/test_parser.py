@@ -7,7 +7,7 @@ class ParserTests(unittest.TestCase):
     def test_uses_newest_semester_and_only_second_course(self):
         html = """
         <html><body>
-          <h4>Осенний семестр 2025\2026 учебного года</h4>
+          <h4>Осенний семестр 2025/2026 учебного года</h4>
           <p>2 курс</p>
           <a href="/sites/default/files/2025-09/2_course_01_old.pdf">Неделя 1</a>
 
@@ -55,6 +55,16 @@ class ParserTests(unittest.TestCase):
             links[0]["source_url"],
             "https://sarov.msu.ru/sites/default/files/2027-02/2_course_03.pdf",
         )
+
+    def test_spring_follows_autumn_in_same_academic_year(self):
+        semester, links = extract_course_pdf_links("""
+          <h4>Осенний семестр 2026/2027 учебного года</h4><p>2 курс</p>
+          <a href="/sites/default/files/autumn.pdf">Неделя 1</a>
+          <h4>Весенний семестр 2026/2027 учебного года</h4><p>2 курс</p>
+          <a href="/sites/default/files/spring.pdf">Неделя 1</a>
+        """)
+        self.assertTrue(semester.startswith("Весенний"))
+        self.assertTrue(links[0]["source_url"].endswith("/spring.pdf"))
 
     def test_fails_when_course_block_missing(self):
         html = """
