@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "official_source_inventory",
+    "file_sizes_and_sha256",
+    "pdf_geometry",
+    "json_schema",
+    "semantics"
+  ],
+  "fetched_at": "2026-11-30T14:15:16.258580+00:00",
+  "recognition": {
+    "ambiguity_count": 0,
+    "excluded_count": 85,
+    "included_count": 269,
+    "processed_week_count": 18,
+    "status": "verified"
+  },
+  "rules_version": "skt225-surious-v1",
+  "schema_version": 2,
+  "snapshot_id": "c397694f97e0efb950bf539594aa24bf80a33e4648093d69c5f6eda3876b2c43",
+  "status": "passed"
+}

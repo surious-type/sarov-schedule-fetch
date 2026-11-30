@@ -1,0 +1,341 @@
+{
+  "course": 2,
+  "fetched_at": "2026-11-30T14:15:16.258580+00:00",
+  "files": [
+    {
+      "content_type": "application/pdf",
+      "file": "01_2_курс_01_01-05_сент.pdf",
+      "label": "Неделя 1 (1 - 5 сентября)",
+      "sha256": "f361511d2b7760f3ecf211a544abee03b71b003776f1df5c150595f4cb2bead0",
+      "size_bytes": 159751,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_01_01-05_%D1%81%D0%B5%D0%BD%D1%82.pdf",
+      "week_number": 1
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "02_2_курс_02_07-12_сент.pdf",
+      "label": "Неделя 2 (7 - 12 сентября)",
+      "sha256": "93736bfdbf4ca4bfd9c0919f516fa601ed160114e0d6cef1ab0bc4c9ad8fb592",
+      "size_bytes": 182392,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_02_07-12_%D1%81%D0%B5%D0%BD%D1%82.pdf",
+      "week_number": 2
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "03_2_курс_03_14-19_сент.pdf",
+      "label": "Неделя 3 (14 - 19 сентября)",
+      "sha256": "ef8391e41746ff36b2c7363db136812ffd201bcc2efe1f45fa196e46092362b4",
+      "size_bytes": 174766,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_03_14-19_%D1%81%D0%B5%D0%BD%D1%82.pdf",
+      "week_number": 3
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "04_2_курс_04_21-26_сент.pdf",
+      "label": "Неделя 4 (21 - 26 сентября)",
+      "sha256": "a63a78dbd3b5eef3c86157c497982a979c365359a6fedfcd68290d91a571e6e8",
+      "size_bytes": 181936,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_04_21-26_%D1%81%D0%B5%D0%BD%D1%82.pdf",
+      "week_number": 4
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "05_2_курс_05_28_сент-03_окт.pdf",
+      "label": "Неделя 5 (28 сентября - 3 октября)",
+      "sha256": "ea7a70ef89fe0b55385a2d1fb0888077d43008ab676eb7553a1e4fda32e1831a",
+      "size_bytes": 175842,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_05_28_%D1%81%D0%B5%D0%BD%D1%82-03_%D0%BE%D0%BA%D1%82.pdf",
+      "week_number": 5
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "06_2_курс_06_05-10_окт.pdf",
+      "label": "Неделя 6 (5 - 10 октября)",
+      "sha256": "9e6e7257173ab4f21d34089486251cecc55c6e7a159b2054d74b4d7face191d7",
+      "size_bytes": 184436,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_06_05-10_%D0%BE%D0%BA%D1%82.pdf",
+      "week_number": 6
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "07_2_курс_07_12-17_окт.pdf",
+      "label": "Неделя 7 (12 - 17 октября)",
+      "sha256": "8c0a1f938f2e475feacf865eed3a265e8ffdb250bee588de5c549ef2dbb0e157",
+      "size_bytes": 175905,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_07_12-17_%D0%BE%D0%BA%D1%82.pdf",
+      "week_number": 7
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "08_2_курс_08_19-24_окт.pdf",
+      "label": "Неделя 8 (19 - 24 октября)",
+      "sha256": "29aa72d2c5e26e61c3b5685da8cf146fecf8a214587155a696d3cd40262ad74a",
+      "size_bytes": 185511,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_08_19-24_%D0%BE%D0%BA%D1%82.pdf",
+      "week_number": 8
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "09_2_курс_09_26-31_окт.pdf",
+      "label": "Неделя 9 (26 - 31 октября)",
+      "sha256": "447d19971d3e8b30c999bd7f414427190257a62ef76ca432e2aeee0109d95614",
+      "size_bytes": 295992,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_09_26-31_%D0%BE%D0%BA%D1%82.pdf",
+      "week_number": 9
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "10_2_курс_10_02-07_ноя.pdf",
+      "label": "Неделя 10 (2 - 7 ноября)",
+      "sha256": "f7d585abace3164718256fa8d94b19e3d931a73025656df51df7638798bf9f07",
+      "size_bytes": 291202,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_10_02-07_%D0%BD%D0%BE%D1%8F.pdf",
+      "week_number": 10
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "11_2_курс_11_09-14_ноя.pdf",
+      "label": "Неделя 11 (9 - 14 ноября)",
+      "sha256": "cfe922034ebac5c3e046838ee810309e91151753a1629ce5f7a39a3e7046d2fa",
+      "size_bytes": 289190,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_11_09-14_%D0%BD%D0%BE%D1%8F.pdf",
+      "week_number": 11
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "12_2_курс_12_16-21_ноя.pdf",
+      "label": "Неделя 12 (16 - 21 ноября)",
+      "sha256": "b560cb85072c728a29f1d9e8291fb0d1dabb1f443ca66b5f83eac5aab660cc10",
+      "size_bytes": 293605,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_12_16-21_%D0%BD%D0%BE%D1%8F.pdf",
+      "week_number": 12
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "13_2_курс_13_23-28_ноя.pdf",
+      "label": "Неделя 13 (23 - 28 ноября)",
+      "sha256": "6ca4d8f73ff092c4f5a63b209220af02cb4a95e0d3bc08de797c5057bdbe4af9",
+      "size_bytes": 295536,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_13_23-28_%D0%BD%D0%BE%D1%8F.pdf",
+      "week_number": 13
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "14_2_курс_14_30_ноя-05_дек.pdf",
+      "label": "Неделя 14 (30 ноября - 5 декабря)",
+      "sha256": "83f2d3b24ddf618bd9b81a63846aff19d7577342ffba4670b6769e57058cd422",
+      "size_bytes": 298701,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_14_30_%D0%BD%D0%BE%D1%8F-05_%D0%B4%D0%B5%D0%BA.pdf",
+      "week_number": 14
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "15_2_курс_15_07-12_дек.pdf",
+      "label": "Неделя 15 (7 - 12 декабря)",
+      "sha256": "d5ad39da140faad1cd20fb06ddae4f0ac0009968eadd0a834d8c535f0934630c",
+      "size_bytes": 293722,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_15_07-12_%D0%B4%D0%B5%D0%BA.pdf",
+      "week_number": 15
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "16_2_курс_16_14-19_дек.pdf",
+      "label": "Неделя 16 (14 - 19 декабря)",
+      "sha256": "839100d2c4fef2186ffa1ddc22b1dc146ff427bee6c53d08f4219b956da2ece7",
+      "size_bytes": 296633,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_16_14-19_%D0%B4%D0%B5%D0%BA.pdf",
+      "week_number": 16
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "17_2_курс_17_21-26_дек.pdf",
+      "label": "Неделя 17 (21 - 26 декабря)",
+      "sha256": "b777820f1681d2bfa940f566b657a93df8866f6ceb144786091af5587e49544e",
+      "size_bytes": 292430,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_17_21-26_%D0%B4%D0%B5%D0%BA.pdf",
+      "week_number": 17
+    },
+    {
+      "content_type": "application/pdf",
+      "file": "18_2_курс_18_28-30_дек.pdf",
+      "label": "Неделя 18 (28 декабря - 2 января)",
+      "sha256": "1a146ccaebe90830f4dfe48875ad96d497f4820740e78ebf65b03934c80c6d7f",
+      "size_bytes": 252953,
+      "source_url": "https://sarov.msu.ru/sites/default/files/2026-09/2_%D0%BA%D1%83%D1%80%D1%81_18_28-30_%D0%B4%D0%B5%D0%BA.pdf",
+      "week_number": 18
+    }
+  ],
+  "inventory": {
+    "01_2_курс_01_01-05_сент.pdf": {
+      "sha256": "f361511d2b7760f3ecf211a544abee03b71b003776f1df5c150595f4cb2bead0",
+      "size_bytes": 159751
+    },
+    "02_2_курс_02_07-12_сент.pdf": {
+      "sha256": "93736bfdbf4ca4bfd9c0919f516fa601ed160114e0d6cef1ab0bc4c9ad8fb592",
+      "size_bytes": 182392
+    },
+    "03_2_курс_03_14-19_сент.pdf": {
+      "sha256": "ef8391e41746ff36b2c7363db136812ffd201bcc2efe1f45fa196e46092362b4",
+      "size_bytes": 174766
+    },
+    "04_2_курс_04_21-26_сент.pdf": {
+      "sha256": "a63a78dbd3b5eef3c86157c497982a979c365359a6fedfcd68290d91a571e6e8",
+      "size_bytes": 181936
+    },
+    "05_2_курс_05_28_сент-03_окт.pdf": {
+      "sha256": "ea7a70ef89fe0b55385a2d1fb0888077d43008ab676eb7553a1e4fda32e1831a",
+      "size_bytes": 175842
+    },
+    "06_2_курс_06_05-10_окт.pdf": {
+      "sha256": "9e6e7257173ab4f21d34089486251cecc55c6e7a159b2054d74b4d7face191d7",
+      "size_bytes": 184436
+    },
+    "07_2_курс_07_12-17_окт.pdf": {
+      "sha256": "8c0a1f938f2e475feacf865eed3a265e8ffdb250bee588de5c549ef2dbb0e157",
+      "size_bytes": 175905
+    },
+    "08_2_курс_08_19-24_окт.pdf": {
+      "sha256": "29aa72d2c5e26e61c3b5685da8cf146fecf8a214587155a696d3cd40262ad74a",
+      "size_bytes": 185511
+    },
+    "09_2_курс_09_26-31_окт.pdf": {
+      "sha256": "447d19971d3e8b30c999bd7f414427190257a62ef76ca432e2aeee0109d95614",
+      "size_bytes": 295992
+    },
+    "10_2_курс_10_02-07_ноя.pdf": {
+      "sha256": "f7d585abace3164718256fa8d94b19e3d931a73025656df51df7638798bf9f07",
+      "size_bytes": 291202
+    },
+    "11_2_курс_11_09-14_ноя.pdf": {
+      "sha256": "cfe922034ebac5c3e046838ee810309e91151753a1629ce5f7a39a3e7046d2fa",
+      "size_bytes": 289190
+    },
+    "12_2_курс_12_16-21_ноя.pdf": {
+      "sha256": "b560cb85072c728a29f1d9e8291fb0d1dabb1f443ca66b5f83eac5aab660cc10",
+      "size_bytes": 293605
+    },
+    "13_2_курс_13_23-28_ноя.pdf": {
+      "sha256": "6ca4d8f73ff092c4f5a63b209220af02cb4a95e0d3bc08de797c5057bdbe4af9",
+      "size_bytes": 295536
+    },
+    "14_2_курс_14_30_ноя-05_дек.pdf": {
+      "sha256": "83f2d3b24ddf618bd9b81a63846aff19d7577342ffba4670b6769e57058cd422",
+      "size_bytes": 298701
+    },
+    "15_2_курс_15_07-12_дек.pdf": {
+      "sha256": "d5ad39da140faad1cd20fb06ddae4f0ac0009968eadd0a834d8c535f0934630c",
+      "size_bytes": 293722
+    },
+    "16_2_курс_16_14-19_дек.pdf": {
+      "sha256": "839100d2c4fef2186ffa1ddc22b1dc146ff427bee6c53d08f4219b956da2ece7",
+      "size_bytes": 296633
+    },
+    "17_2_курс_17_21-26_дек.pdf": {
+      "sha256": "b777820f1681d2bfa940f566b657a93df8866f6ceb144786091af5587e49544e",
+      "size_bytes": 292430
+    },
+    "18_2_курс_18_28-30_дек.pdf": {
+      "sha256": "1a146ccaebe90830f4dfe48875ad96d497f4820740e78ebf65b03934c80c6d7f",
+      "size_bytes": 252953
+    },
+    "ambiguities.json": {
+      "sha256": "d1c9f0dfd6095701b5b3f2bf2391d990694db0d4f0ed90e8bfc115953198fe66",
+      "size_bytes": 105
+    },
+    "publish/index.json": {
+      "sha256": "51752fa885afefd98a0a1e5f6e9188325fddf3192700963a5f30c2d7fd5a2d5b",
+      "size_bytes": 8535
+    },
+    "publish/weeks/2026-09-01.json": {
+      "sha256": "f2f39ed8b5e5ae15172dc66b69220912a5051ae04430c6d35dd4c57451f9d108",
+      "size_bytes": 19831
+    },
+    "publish/weeks/2026-09-07.json": {
+      "sha256": "73a7896ff8f2feb2b2d031d3542fa767cdde884a4bc27623427461b8be4297d5",
+      "size_bytes": 23002
+    },
+    "publish/weeks/2026-09-14.json": {
+      "sha256": "bf3e2aade7f1fc5ec39c0aeddc2910698b3d139d3ef70e74839145f5fd32b825",
+      "size_bytes": 21530
+    },
+    "publish/weeks/2026-09-21.json": {
+      "sha256": "00318518710fc575559cf52469e4778db03c354d5e474bf7626585ac3d468c87",
+      "size_bytes": 14828
+    },
+    "publish/weeks/2026-09-28.json": {
+      "sha256": "075cb047c70904ffd4c539401393eb4e0542b4182502db6adb48f059203d165e",
+      "size_bytes": 24707
+    },
+    "publish/weeks/2026-10-05.json": {
+      "sha256": "965579482880b52e0192af4aadfd54d6a3a0eac6869e5087d26156f80df239ca",
+      "size_bytes": 25003
+    },
+    "publish/weeks/2026-10-12.json": {
+      "sha256": "2926ca4efe922686db9cf1be501563b1d78a3b268e37b7d4c1057c820573e7f8",
+      "size_bytes": 25201
+    },
+    "publish/weeks/2026-10-19.json": {
+      "sha256": "a321cc6e664d4b6f0fe830e5c2fda608316f18f631684250c0e30ac58512e5e6",
+      "size_bytes": 26298
+    },
+    "publish/weeks/2026-10-26.json": {
+      "sha256": "28d1bfd6d9f48ea50b6335716f672a0257035c2e86baa35afdea934a9010cd3f",
+      "size_bytes": 33024
+    },
+    "publish/weeks/2026-11-02.json": {
+      "sha256": "afebb65990775dd8cf60f6c6821d898c4879ce3307fec275b12324b51a07a499",
+      "size_bytes": 22205
+    },
+    "publish/weeks/2026-11-09.json": {
+      "sha256": "1d289492386cd6ba25d61c68c802de9f65b93387c57644d21abb22efc3e47619",
+      "size_bytes": 20875
+    },
+    "publish/weeks/2026-11-16.json": {
+      "sha256": "ecf599e18d114bbe3ae26b9b7cf4ce59c15b86f5a00c21083cc9da4ad9ac9cde",
+      "size_bytes": 26480
+    },
+    "publish/weeks/2026-11-23.json": {
+      "sha256": "5bdb4c56904369445aea6e54828c09bd07a8f39d9d38b1468a300713c73c5cc7",
+      "size_bytes": 19577
+    },
+    "publish/weeks/2026-11-30.json": {
+      "sha256": "f0d6efb20096410d4cb8143d2a85be4619a334a1466425771011d0fbc3d8bc8a",
+      "size_bytes": 22849
+    },
+    "publish/weeks/2026-12-07.json": {
+      "sha256": "31616c1427936ff0842026e9019382229d207f5c46006fb1c49a52fa185f5833",
+      "size_bytes": 27976
+    },
+    "publish/weeks/2026-12-14.json": {
+      "sha256": "8e892682e65830030397b2fdeb8e873512e14c24cc741fed2514aaafa9e1607a",
+      "size_bytes": 24974
+    },
+    "publish/weeks/2026-12-21.json": {
+      "sha256": "85ecdc287fa50c6c8dd592723ab8cd81558fde85b40d3b32c9bd0efe789f8274",
+      "size_bytes": 15826
+    },
+    "publish/weeks/2026-12-28.json": {
+      "sha256": "28bafdadde567d4239bca4de729b5906bf2f34b414829d67ee73408d1b82b279",
+      "size_bytes": 10692
+    },
+    "raspisanie.html": {
+      "sha256": "8c6337b8f8aa1db389ce527a5ba5c45dd4e9ee2a8e0925e0895a487353f084c8",
+      "size_bytes": 45799
+    },
+    "schedule.json": {
+      "sha256": "37cbffe2cdbf18b79e9ea1a5a505c775bc741154c85064d6027d250eac2a4a09",
+      "size_bytes": 492815
+    },
+    "validation.json": {
+      "sha256": "f4edcb7bacdcedf4ac75982969f814d1240986241bfcfddfca90b1d03c79068a",
+      "size_bytes": 521
+    }
+  },
+  "page_content_type": "text/html",
+  "pdf_count": 18,
+  "rules_version": "skt225-surious-v1",
+  "schema_version": 2,
+  "semester": "Осенний семестр 2026\\2027 учебного года",
+  "snapshot_id": "c397694f97e0efb950bf539594aa24bf80a33e4648093d69c5f6eda3876b2c43",
+  "source": "https://sarov.msu.ru/raspisanie"
+}
