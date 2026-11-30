@@ -1,7 +1,7 @@
 {
-  "artifact_id": 15258883834,
-  "digest": "sha256:09ed94312fa0d08789cc5f4864d74f4d03aa35a5e06cbd165cad3d6b88c5eb11",
-  "checked_at": "2026-11-28T21:22:21+03:00",
+  "artifact_id": 15335968804,
+  "digest": "sha256:5499cdb00f9a8ea1628b1e4e2695904cff10fba489454d98d9da2ac56f1c8c3f",
+  "checked_at": "2026-11-30T07:24:25+03:00",
   "weeks": {
     "13": {
       "status": "verified",
@@ -50,10 +50,47 @@
         4,
         0
       ],
-      "artifact_id": 15258883834
+      "artifact_id": 15258883834,
+      "source_unchanged_for_artifact": 15335968804
     },
     "15": {
-      "status": "pending"
+      "status": "verified",
+      "artifact_id": 15335968804,
+      "checked_lessons": 19,
+      "excluded": 6,
+      "operations": [
+        {
+          "operation": "update",
+          "calendar_id": "c82aa0f6d5d7c5c163e0d9542f25203f7bf38fa393cb00d85c7523e2a94df0f6@group.calendar.google.com",
+          "event_id": "klv5t92virh4l55heidtpiunes",
+          "start": "13:15",
+          "end": "14:05",
+          "verified": true
+        },
+        {
+          "operation": "update",
+          "calendar_id": "c82aa0f6d5d7c5c163e0d9542f25203f7bf38fa393cb00d85c7523e2a94df0f6@group.calendar.google.com",
+          "event_id": "qn6bm3s0mkrsci1jae8suama7k",
+          "change": "семинар",
+          "verified": true
+        },
+        {
+          "operation": "create",
+          "calendar_id": "c82aa0f6d5d7c5c163e0d9542f25203f7bf38fa393cb00d85c7523e2a94df0f6@group.calendar.google.com",
+          "event_id": "02c1759d2eb84b488fe6fe82a007fcd8",
+          "verified": true
+        }
+      ],
+      "errors": [],
+      "ambiguous": [],
+      "window_start": "2026-12-07T00:00:00+03:00",
+      "window_end": "2026-12-14T00:00:00+03:00",
+      "pdf_sha256": "d5ad39da140faad1cd20fb06ddae4f0ac0009968eadd0a834d8c535f0934630c",
+      "calendar_event_counts": [
+        11,
+        8,
+        0
+      ]
     },
     "16": {
       "status": "pending"
