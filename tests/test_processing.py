@@ -35,7 +35,7 @@ class ProcessingTests(unittest.TestCase):
         for subject in (
             "Основы теории графов", "Спецсеминар «Вычислительная\u00a0гидродинамика»",
             "Спецсеминар\nВычислительные технологии",
-            "Спецсеминар: Процессы переноса", "Решение нелинейных дифференциальных уравнений",
+            "Спец. семинар: Процессы переноса", "Решение нелинейных дифференциальных уравнений",
             "Численные методы механики сплошных сред (семинар)",
         ):
             with self.subTest(subject=subject):
@@ -67,6 +67,19 @@ class ProcessingTests(unittest.TestCase):
         self.assertFalse(any("исследовательская работа" in e["subject"].casefold() for e in page.raw_events))
         page = recognize_fixture("2026-11-26")
         self.assertFalse(any(e["lesson_number"] in {1, 2, 3} for e in page.raw_events))
+
+    def test_special_cases_from_historical_geometry(self):
+        page = recognize_fixture("2026-12-03")
+        subjects = [e["subject"] for e in page.raw_events if e["lesson_number"] == 6]
+        self.assertEqual(len(subjects), 2)
+        self.assertEqual(sum(apply_skt225_rules(title).include for title in subjects), 1)
+        page = recognize_fixture("2026-12-25")
+        self.assertEqual([
+            e["lesson_number"] for e in page.raw_events
+            if e["subject"].startswith("Высокопроизводительные вычисления")
+        ], [3, 4])
+        page = recognize_fixture("2026-12-28")
+        self.assertEqual(sum(e["lesson_number"] == 5 for e in page.raw_events), 2)
 
     def test_cell_divided_across_width_and_height(self):
         page = recognize_fixture("2026-10-29")

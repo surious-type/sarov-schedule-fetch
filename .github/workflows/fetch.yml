@@ -11,6 +11,7 @@ on:
       - "*.json"
       - "requirements.txt"
       - "tests/**"
+      - "docs/chatgpt-calendar-sync-prompt.md"
       - ".github/workflows/fetch.yml"
   pull_request:
     branches: [main]
@@ -19,6 +20,7 @@ on:
       - "*.json"
       - "requirements.txt"
       - "tests/**"
+      - "docs/chatgpt-calendar-sync-prompt.md"
       - ".github/workflows/fetch.yml"
 
 permissions:

@@ -44,7 +44,7 @@ python process_schedule.py --verify
 
 Получите SHA вершины ветки через GitHub API или коннектор. Читайте `index.json` и нужный `weeks/…json` по одному SHA и сверяйте `snapshot_id`. Для примера путь запроса REST API — `/repos/surious-type/sarov-schedule-fetch/contents/index.json?ref=SHA`. Манифест использует пути артефакта, поэтому его записи вида `publish/weeks/…json` лежат в ветке в корне `weeks/`.
 
-Промпт автоматизации находится в [docs/chatgpt-calendar-sync-prompt.md](docs/chatgpt-calendar-sync-prompt.md). Локальная копия с реальными ID хранится в игнорируемом `docs/chatgpt-calendar-sync-prompt.local.md`. Просроченный снимок (старше 24 часов) использовать нельзя. За запуск задача сверяет одну неделю. При обновлении контрольной точки она добавляет `processed_weeks[week_id]` в `sync-state.json`, сохраняя подтверждённые записи старого формата. GitHub Actions не редактирует `sync-state.json` или исторический `.automation/skt225-sync-state.json`.
+Промпт автоматизации находится в [docs/chatgpt-calendar-sync-prompt.md](docs/chatgpt-calendar-sync-prompt.md). Локальная копия с реальными ID хранится в игнорируемом `docs/chatgpt-calendar-sync-prompt.local.md`. Просроченный снимок (старше 24 часов) использовать нельзя. За запуск задача сверяет одну неделю. При обновлении контрольной точки она добавляет `processed_weeks[week_id]` в `sync-state.json`, сохраняя подтверждённые записи старого формата. Старая контрольная точка сохраняется как история. Для ещё актуальной недели без нового отпечатка задача выполняет однократную сверку. GitHub Actions не редактирует `sync-state.json` или исторический `.automation/skt225-sync-state.json`.
 
 ## Ограничения
 

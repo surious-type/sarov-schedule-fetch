@@ -17,6 +17,7 @@ def normalize_subject(value: str) -> str:
     text = re.sub(r"(?<=\w)-\s+(?=\w)", "-", text)
     text = " ".join(text.split()).strip(" .,;:")
     text = re.sub(r"\s*\(?\b(?:online|онлайн)\b\)?$", "", text).strip()
+    text = re.sub(r"^спец(?:\.\s*|\s+)семинар\b", "спецсеминар", text)
     text = re.sub(r"^спецсеминар\s*[:–—-]\s*", "спецсеминар ", text)
     return re.sub(
         r"\s*\((?:лекция|семинар|практика|практическое занятие|лабораторная|зачет|экзамен)\)\s*$",
