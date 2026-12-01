@@ -107,10 +107,13 @@
       "fingerprint": "506905872a4896b5de88dad1a5c9ba7149f9e2201eb93c7a7251307466f9fb2b",
       "rules_version": "skt225-surious-v1",
       "status": "in_progress",
-      "checked_at": "2026-12-01T08:03:09.016530+00:00",
+      "checked_at": "2026-12-01T08:03:10.606935+00:00",
       "confirmed": [],
       "expected": 17,
-      "issues": []
+      "issues": [
+        "Operation failed: RuntimeError",
+        "Calendar classes DELETE HTTP 403"
+      ]
     }
   }
 }
