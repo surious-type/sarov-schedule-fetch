@@ -114,6 +114,18 @@
         "Operation failed: RuntimeError",
         "Calendar classes DELETE HTTP 403"
       ]
+    },
+    "2026-12-21/2026-12-26": {
+      "fingerprint": "17a94d9d076346b32cd16bc26eae6d9ba99552dc472fa95d7fc83e77222ce869",
+      "rules_version": "skt225-surious-v1",
+      "status": "in_progress",
+      "checked_at": "2026-12-01T08:07:36.075072+00:00",
+      "confirmed": [],
+      "expected": 10,
+      "issues": [
+        "Ambiguous match: skt225-b6b6ff8c13e67a2102d30f40",
+        "Ambiguous match: skt225-a71569290828013826b239e5"
+      ]
     }
   }
 }
