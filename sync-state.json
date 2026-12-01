@@ -119,12 +119,17 @@
       "fingerprint": "17a94d9d076346b32cd16bc26eae6d9ba99552dc472fa95d7fc83e77222ce869",
       "rules_version": "skt225-surious-v1",
       "status": "in_progress",
-      "checked_at": "2026-12-01T08:07:38.304805+00:00",
+      "checked_at": "2026-12-01T08:07:40.369204+00:00",
       "confirmed": [
         {
           "action": "create",
           "calendar": "classes",
           "source_id": "skt225-a373481f72ea34ff05c02996"
+        },
+        {
+          "action": "update",
+          "calendar": "classes",
+          "source_id": "skt225-a1a6b8655d22a4e34166d5d9"
         }
       ],
       "expected": 10,
