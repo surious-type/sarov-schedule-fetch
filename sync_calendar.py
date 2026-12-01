@@ -54,7 +54,7 @@ def covered(event, week):
 
 
 def safe_delete(event, week, ambiguities):
-    return (managed(event) and not event.get("attendees") and not event.get("locked")
+    return (managed(event) and not event.get("locked")
             and not event.get("recurrence") and interval(event)[1] > now()
             and week["safe_for_deletions"] is True and week["status"] == "verified"
             and not ambiguities and covered(event, week))
@@ -182,7 +182,7 @@ def plan(data, calendars, instant):
             else:
                 conflicts.append("Unsafe move: " + lesson["source_id"])
         elif not matches_fields(event, lesson):
-            if event.get("attendees") or event.get("locked") or event.get("recurrence"):
+            if event.get("locked") or event.get("recurrence"):
                 conflicts.append("Protected event: " + lesson["source_id"])
             else:
                 operations.append(("update", cat, event, lesson))
