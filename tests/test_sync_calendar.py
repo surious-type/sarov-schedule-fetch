@@ -51,6 +51,22 @@ class SyncTests(unittest.TestCase):
         self.assertEqual([o[0] for o in plan(data(), calendars(event(), extra), NOW)[0]], ["delete"])
         self.assertEqual(plan(data([{"code": "ambiguous"}]), calendars(event(), extra), NOW)[0], [])
 
+    def test_attendee_does_not_block_managed_delete(self):
+        extra = event(summary="Лишняя пара", start={"dateTime": "2099-12-14T10:45:00+03:00"},
+                      end={"dateTime": "2099-12-14T12:20:00+03:00"},
+                      attendees=[{"email": "student@example.com", "responseStatus": "accepted"}])
+        ops, issues, _ = plan(data(), calendars(event(), extra), NOW)
+        self.assertEqual([o[0] for o in ops], ["delete"])
+        self.assertEqual(issues, [])
+        extra["description"] = "Личная заметка"
+        self.assertEqual(plan(data(), calendars(event(), extra), NOW)[0], [])
+
+    def test_attendee_does_not_block_update(self):
+        e = event(location="Б106", attendees=[{"email": "student@example.com"}])
+        ops, issues, _ = plan(data(), calendars(e), NOW)
+        self.assertEqual([o[0] for o in ops], ["update"])
+        self.assertEqual(issues, [])
+
     def test_no_delete_without_markers(self):
         extra = event(summary="Личная встреча", description="Моя заметка")
         self.assertEqual(plan(data(), calendars(event(), extra), NOW)[0], [])
