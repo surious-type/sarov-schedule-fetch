@@ -1,0 +1,64 @@
+name: Sync Google Calendar
+on:
+  pull_request:
+    paths:
+      - sync_calendar.py
+      - tests/test_sync_calendar.py
+      - .github/workflows/sync-calendar.yml
+      - rules.json
+  schedule:
+    - cron: '40 * * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply calendar changes (requires ENABLE_CALENDAR_SYNC=true)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: calendar-sync-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_sync_calendar.py -v
+  sync:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-calendar.txt
+      - name: Reconcile one week
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          CALENDAR_CLASSES: ${{ secrets.CALENDAR_CLASSES }}
+          CALENDAR_PRACTICE: ${{ secrets.CALENDAR_PRACTICE }}
+          CALENDAR_MEETINGS: ${{ secrets.CALENDAR_MEETINGS }}
+          ENABLE_CALENDAR_SYNC: ${{ vars.ENABLE_CALENDAR_SYNC }}
+          APPLY_REQUEST: ${{ github.event_name == 'schedule' || inputs.apply }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ] || [ -z "$CALENDAR_CLASSES" ] || [ -z "$CALENDAR_PRACTICE" ] || [ -z "$CALENDAR_MEETINGS" ]; then
+            echo "::error::Calendar secrets not configured"
+            exit 1
+          fi
+          if [ "$ENABLE_CALENDAR_SYNC" = "true" ] && [ "$APPLY_REQUEST" = "true" ]; then
+            python sync_calendar.py --apply
+          else
+            python sync_calendar.py
+          fi
