@@ -229,11 +229,9 @@ class GitHub:
 
 class Calendar:
     def __init__(self):
-        from google.oauth2 import service_account
+        from google.oauth2.credentials import Credentials
         from google.auth.transport.requests import AuthorizedSession
-        credentials = service_account.Credentials.from_service_account_info(
-            json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"]),
-            scopes=["https://www.googleapis.com/auth/calendar.events"])
+        credentials = Credentials(token=os.environ["GOOGLE_CALENDAR_ACCESS_TOKEN"])
         self.session = AuthorizedSession(credentials)
         self.ids = {c: os.environ["CALENDAR_" + c.upper()] for c in CATEGORIES}
         assert len(set(self.ids.values())) == 3 and all(
