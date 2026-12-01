@@ -309,31 +309,43 @@ def run(apply):
                       "ambiguities": len(data["ambiguities"]), "dry_run": not apply}, ensure_ascii=False))
     if not apply:
         return
+    previous = state.get("processed_weeks", {}).get(week["week_id"], {})
+    previous_confirmed = previous.get("confirmed", []) if previous.get("fingerprint") == week["fingerprint"] else []
     record = {"fingerprint": week["fingerprint"], "rules_version": index["rules_version"],
               "status": "in_progress", "checked_at": now().isoformat(),
-              "confirmed": [], "expected": count, "issues": conflicts}
+              "confirmed": list(previous_confirmed), "expected": count, "issues": conflicts}
     def save():
         record["checked_at"] = now().isoformat()
         github.save(week["week_id"], record)
     save()  # Confirm ability to persist before mutating calendars.
-    for action, cat, event, lesson in operations:
-        if lesson and dt(lesson["end"]) <= now() or event and interval(event)[1] <= now():
-            continue
-        if action in ("delete", "move") and not safe_delete(event, week, data["ambiguities"]):
-            raise RuntimeError("Deletion guard changed")
-        if action in ("create", "move"):
-            calendar.create(lesson)
-            record["confirmed"].append({"action": "create", "calendar": lesson["calendar"], "source_id": lesson["source_id"]})
-            save()
-        if action == "update":
-            calendar.update(cat, event, lesson)
-            record["confirmed"].append({"action": "update", "calendar": cat, "source_id": lesson["source_id"]})
-            save()
-        if action in ("delete", "move"):
-            calendar.delete(cat, event)
-            record["confirmed"].append({"action": "delete", "calendar": cat, "source_id": source_id(event),
-                                        "start": interval(event)[0].isoformat()})
-            save()
+    # Reconcile all ordinary writes before moving or deleting anything.
+    operations.sort(key=lambda op: op[0] in ("move", "delete"))
+    try:
+        for action, cat, event, lesson in operations:
+            if lesson and dt(lesson["end"]) <= now() or event and interval(event)[1] <= now():
+                continue
+            if action in ("delete", "move") and not safe_delete(event, week, data["ambiguities"]):
+                raise RuntimeError("Deletion guard changed")
+            if action in ("create", "move"):
+                calendar.create(lesson)
+                record["confirmed"].append({"action": "create", "calendar": lesson["calendar"], "source_id": lesson["source_id"]})
+                save()
+            if action == "update":
+                calendar.update(cat, event, lesson)
+                record["confirmed"].append({"action": "update", "calendar": cat, "source_id": lesson["source_id"]})
+                save()
+            if action in ("delete", "move"):
+                calendar.delete(cat, event)
+                record["confirmed"].append({"action": "delete", "calendar": cat, "source_id": source_id(event),
+                                            "start": interval(event)[0].isoformat()})
+                save()
+    except Exception as exc:
+        # Fail closed: retain confirmed progress, never retry a potentially completed write blindly.
+        record["issues"] = list(record["issues"]) + ["Operation failed: " + type(exc).__name__]
+        if isinstance(exc, RuntimeError) and str(exc).startswith("Calendar "):
+            record["issues"].append(str(exc))
+        save()
+        raise
     remaining, conflicts, count = plan(data, calendar.read(week), now())
     record["issues"] = conflicts
     record["expected"] = count
