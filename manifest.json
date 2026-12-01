@@ -1,6 +1,6 @@
 {
   "course": 2,
-  "fetched_at": "2026-11-30T22:34:03.876145+00:00",
+  "fetched_at": "2026-12-01T07:06:23.677744+00:00",
   "files": [
     {
       "content_type": "application/pdf",
@@ -243,79 +243,79 @@
       "size_bytes": 105
     },
     "publish/index.json": {
-      "sha256": "a6e735c45067a53a43c66c16e19317c938968fa587abdcc90d1eccb5fc69db00",
+      "sha256": "368765916d26932d5ae45b639fced85178d9ab5d10b7b0f7f1e22cd2e2e1833e",
       "size_bytes": 8535
     },
     "publish/weeks/2026-09-01.json": {
-      "sha256": "d81d27199ab333aee7e819f39ffb52402ee2e76e330050d8622a49c79c562fc2",
+      "sha256": "74b9f45294ab3ee88d1361187f25f219a833f99d1ed7683b4667fa4e898774f1",
       "size_bytes": 19831
     },
     "publish/weeks/2026-09-07.json": {
-      "sha256": "cf52e508af681a2da4f3f2458e8f9d0da00e8979c1363e261d8e3ec91fefe5ee",
+      "sha256": "2a7b8c001f8f114afdf5fff680cb8d294e6626674ed2498c8af1df5d9b916231",
       "size_bytes": 23002
     },
     "publish/weeks/2026-09-14.json": {
-      "sha256": "64377d8acdf2211ffb58118510c2f6729bd00270a397c18dbec024a7ee157ba9",
+      "sha256": "83e062c33bc9a091953658406be2fffa0a3061abd6ff141cac462b38c9556e16",
       "size_bytes": 21530
     },
     "publish/weeks/2026-09-21.json": {
-      "sha256": "88ab4ecb7d167a2a7e5d8d0388f1868d608c651bf70a352f5290d6ab753228fc",
+      "sha256": "82918484ca95e69c8b8dad09f0d380001d2fc05089560572f260f86f80f7c6b4",
       "size_bytes": 14828
     },
     "publish/weeks/2026-09-28.json": {
-      "sha256": "50ddcd32b5e998d1ebbe713c0135647c47afd7ab1fd6a52641bc3ef6a27489ab",
+      "sha256": "467124ce3f9ef1aa53f114be50ea7f02bc24ffda1d8f59a34d527cc26261a480",
       "size_bytes": 24707
     },
     "publish/weeks/2026-10-05.json": {
-      "sha256": "9dd7d688c0c81b5c67ae5ea76e7d5015a11cdf4b88d3cff0b68695a1d547020d",
+      "sha256": "3e175c869b39a1f6392d83e7e5b34ca31210505f82a05d759bee61c5f70c33b3",
       "size_bytes": 25003
     },
     "publish/weeks/2026-10-12.json": {
-      "sha256": "02e446c5290c2168a0cdc29d9651f523d6b2024cc006c67bc5e97e408f35030b",
+      "sha256": "6f0b785b8c360a170224aa685e53a33f61d68cf82da75170dbb72bd80a3dc906",
       "size_bytes": 25201
     },
     "publish/weeks/2026-10-19.json": {
-      "sha256": "739eb97a94e704f79197f9ef4b0923a1d07dbb1dc8a0ecdfe3bb8c78bb01c9ee",
+      "sha256": "2c336b5b6fa73cae2208029237e7f6cd8d747322eb2af38aca4c2022ce35278a",
       "size_bytes": 26298
     },
     "publish/weeks/2026-10-26.json": {
-      "sha256": "8fe033aaa96c89fdbc33b087ef5e7fd3c840ecb9083c16a7560ac678199b5527",
+      "sha256": "43e71361d43a03e15caae541090bb0607c438d7fab227cc0e7358ba80803e75f",
       "size_bytes": 33024
     },
     "publish/weeks/2026-11-02.json": {
-      "sha256": "fb3e2330b7e848dfad7d48b063eddd070cf2ebe83b1f02ce94d65dcd60ed8005",
+      "sha256": "ca403d388c6d563e713df9c1917749d415e74c2cabdb330b17506fe577efc254",
       "size_bytes": 22205
     },
     "publish/weeks/2026-11-09.json": {
-      "sha256": "3135bf51b3f28a625aab02e9f3ec0dda4eff1a188514d35c885413a213f8232c",
+      "sha256": "91cab90315a11ca0b1f9b0b4c589e8d3b44d75db6f8a5d94045d4ac11cb15f5d",
       "size_bytes": 20875
     },
     "publish/weeks/2026-11-16.json": {
-      "sha256": "5bcff9390598c15eb5999bde93dee22ab4c8b92ca9a4c912bfd54a537207034c",
+      "sha256": "1ce53979eb337099c75cd2851fdeaf3dda61304b795e8e579c71ffbfb5f07859",
       "size_bytes": 26480
     },
     "publish/weeks/2026-11-23.json": {
-      "sha256": "3b906acac9f4be735a715b5af7b39e2e88006a36aebbf64e311958a339f77817",
+      "sha256": "2121f1bb3e470823d324facfda295781cac54d999ee4aca3d74d3f6f59f2acc8",
       "size_bytes": 19577
     },
     "publish/weeks/2026-11-30.json": {
-      "sha256": "2b7350b9ace219f25375f55e621d5e99c20c07646829384cc5cdc9caf0fe8feb",
+      "sha256": "0d3575cc7c986127059302b600cba631756260729f0c1dd4b7d8dfa658719a05",
       "size_bytes": 22849
     },
     "publish/weeks/2026-12-07.json": {
-      "sha256": "474200d7e744466e370c631cded630a476d54164f8e836cd48dbe71b09079f9b",
+      "sha256": "d876d2d7bd78efa8538c8e4e65b0a6b7b9d91f26a821bb188be6cd51fe4b5f81",
       "size_bytes": 27976
     },
     "publish/weeks/2026-12-14.json": {
-      "sha256": "da1a8249a977f6dff1e48dd4c1ccf8a3c2bfc68e073dbbe5d5c9e7dcef5e42dc",
+      "sha256": "8a2f92c7c0ae96069999d51e3c6f9b20f572222088de84041d48d620a8d6cdcc",
       "size_bytes": 24974
     },
     "publish/weeks/2026-12-21.json": {
-      "sha256": "50730d9e453971584e7bb68f7165699660ff480f1806ae4647877b12de0d3671",
+      "sha256": "aacd1d66504d95ae3e50dc9e7d71a4787f8426cd5a0b8848ac683e911e29ee5a",
       "size_bytes": 15826
     },
     "publish/weeks/2026-12-28.json": {
-      "sha256": "1878c4771da562e496906d4d7bcacad3874842afbb673d70f4e9d393da386689",
+      "sha256": "652995ef5e9fc9c44374dc2cd528cbba4e3e8fa6de94e8a29a069030c9d1ce16",
       "size_bytes": 10692
     },
     "raspisanie.html": {
@@ -323,11 +323,11 @@
       "size_bytes": 45799
     },
     "schedule.json": {
-      "sha256": "660b323d87b66bdbfb4d2ebdb6f9d6cdcf6c314f29fc09cf38415eb33408fe84",
+      "sha256": "08dd78e8a92fe3ce06fc11e5ab9de68bc7191be2606feb3fb73f9f9fea381f38",
       "size_bytes": 492815
     },
     "validation.json": {
-      "sha256": "ec20894ed72c7775bfb2b432ea5095fa6114ff7311499a8122af6f83fbf93206",
+      "sha256": "03994305b268ecac54b77289235b64b13b5117d92c9349cb7ad69b000049fd7c",
       "size_bytes": 521
     }
   },
@@ -336,6 +336,6 @@
   "rules_version": "skt225-surious-v1",
   "schema_version": 2,
   "semester": "Осенний семестр 2026\\2027 учебного года",
-  "snapshot_id": "da317449bba7a3ee5d155eb33f5652f9ffe1c33cefdf39c5198818c5a4468d41",
+  "snapshot_id": "db1a1404f0ccefa1e411ce63e26e1ee8ebe64da0a4b9900ebcdb289fcf975824",
   "source": "https://sarov.msu.ru/raspisanie"
 }
