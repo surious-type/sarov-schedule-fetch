@@ -147,6 +147,15 @@
         "Ambiguous match: skt225-b6b6ff8c13e67a2102d30f40",
         "Ambiguous match: skt225-a71569290828013826b239e5"
       ]
+    },
+    "2026-12-28/2026-12-30": {
+      "fingerprint": "059803425a5c8b44df5257e032e6521b5fd2757b5f907898c67c8678c81a187d",
+      "rules_version": "skt225-surious-v1",
+      "status": "in_progress",
+      "checked_at": "2026-12-02T05:00:13.732847+00:00",
+      "confirmed": [],
+      "expected": 5,
+      "issues": []
     }
   }
 }
