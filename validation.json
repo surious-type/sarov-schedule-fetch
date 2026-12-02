@@ -6,7 +6,7 @@
     "json_schema",
     "semantics"
   ],
-  "fetched_at": "2026-12-01T11:50:23.758566+00:00",
+  "fetched_at": "2026-12-02T10:52:22.589320+00:00",
   "recognition": {
     "ambiguity_count": 0,
     "excluded_count": 85,
@@ -16,6 +16,6 @@
   },
   "rules_version": "skt225-surious-v1",
   "schema_version": 2,
-  "snapshot_id": "dddb6b6767b8f1dd8c2e4cb17576f51b6348048f40334bb3e66b96d9b0d921b5",
+  "snapshot_id": "740313e1a6ba868cb2c743a671a595bda530fe08fc65092a6e4d8b468e0e15b9",
   "status": "passed"
 }
