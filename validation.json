@@ -6,16 +6,16 @@
     "json_schema",
     "semantics"
   ],
-  "fetched_at": "2026-12-02T10:52:22.589320+00:00",
+  "fetched_at": "2026-12-03T13:25:13.851609+00:00",
   "recognition": {
     "ambiguity_count": 0,
-    "excluded_count": 85,
+    "excluded_count": 89,
     "included_count": 269,
     "processed_week_count": 18,
     "status": "verified"
   },
   "rules_version": "skt225-surious-v1",
   "schema_version": 2,
-  "snapshot_id": "740313e1a6ba868cb2c743a671a595bda530fe08fc65092a6e4d8b468e0e15b9",
+  "snapshot_id": "06d9f75f80106c5a9867b6aea1810661f25c0105926a7bf03328a414e95bc635",
   "status": "passed"
 }
