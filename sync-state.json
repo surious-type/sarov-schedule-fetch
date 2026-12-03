@@ -182,6 +182,15 @@
       ],
       "expected": 5,
       "issues": []
+    },
+    "2026-11-30/2026-12-05": {
+      "fingerprint": "8698bbf148e7429808fca98a90aa011e689944438017ac0ddbdf34ce934a902a",
+      "rules_version": "skt225-surious-v1",
+      "status": "in_progress",
+      "checked_at": "2026-12-03T05:37:34.674027+00:00",
+      "confirmed": [],
+      "expected": 8,
+      "issues": []
     }
   }
 }
