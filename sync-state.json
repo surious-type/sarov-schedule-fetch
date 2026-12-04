@@ -193,52 +193,11 @@
       "issues": []
     },
     "2026-12-07/2026-12-12": {
-      "fingerprint": "618938b06be74f751f28d28fb918acf0daf9b7a815f94dc6211d5f884fc59143",
+      "fingerprint": "cc58c5790b2fca0c4689c6a09f231d47922e1ee7b1f23ae84dd6eca4e59e3552",
       "rules_version": "skt225-surious-v1",
-      "status": "verified",
-      "checked_at": "2026-12-04T06:22:56.358320+00:00",
-      "confirmed": [
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-860d2b8555f41150bfe36aae"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-8a528d94b593522c91d4f253"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-f145a84bd0d82132db05d50a"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-28253233167fb44b45a87b86"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-47e9ec6a0f891ca03b37e267"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-93def51573f76b5ec6f2ab52"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-d079c2e53a2e0d7132d83c79"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-14688145ad58cdfeb39115db"
-        }
-      ],
+      "status": "in_progress",
+      "checked_at": "2026-12-04T15:22:19.424358+00:00",
+      "confirmed": [],
       "expected": 19,
       "issues": []
     }
