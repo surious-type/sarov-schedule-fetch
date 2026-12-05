@@ -107,8 +107,15 @@
       "fingerprint": "7da3e65b6523631cbd250b5a0b58e3258571c3a3a46190b0d0a54b8735150362",
       "rules_version": "skt225-surious-v1",
       "status": "in_progress",
-      "checked_at": "2026-12-05T04:44:10.390088+00:00",
-      "confirmed": [],
+      "checked_at": "2026-12-05T04:44:12.517442+00:00",
+      "confirmed": [
+        {
+          "action": "delete",
+          "calendar": "classes",
+          "source_id": null,
+          "start": "2026-12-16T07:45:00+00:00"
+        }
+      ],
       "expected": 17,
       "issues": []
     },
