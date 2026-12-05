@@ -71,6 +71,21 @@ class SyncTests(unittest.TestCase):
                 ops, issues, _ = plan(fixture, calendars(dict(old[0], **changes), current_seminar), NOW)
                 self.assertEqual(ops, [])
                 self.assertTrue(issues)
+        # Canonical managed descriptions also enter the fuzzy matcher, even
+        # when the service account does not identify itself as the organizer.
+        canonical_old = [
+            dict(entry, description=f'Преподаватель: {LESSON["teacher"]}\nГруппа: СКТ-225\n{URL}',
+                 organizer={"self": False})
+            for entry in old
+        ]
+        ops, issues, _ = plan(fixture, calendars(*canonical_old, current_seminar), NOW)
+        self.assertEqual(issues, [])
+        self.assertCountEqual([op[0] for op in ops], ["create", "create", "delete", "delete"])
+        current_source_id = dict(canonical_old[0], description=payload(LESSON)["description"])
+        ops, issues, _ = plan(fixture, calendars(current_source_id, canonical_old[1], current_seminar), NOW)
+        self.assertFalse(any(action == "delete" and entry["id"] == current_source_id["id"]
+                             for action, _, entry, _ in ops))
+
         fixture["ambiguities"] = [{"code": "ambiguous"}]
         ops, _, _ = plan(fixture, calendars(*old, current_seminar), NOW)
         self.assertFalse(any(action == "delete" for action, *_ in ops))

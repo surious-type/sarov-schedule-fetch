@@ -62,15 +62,14 @@ def safe_delete(event, week, ambiguities):
             and not ambiguities and covered(event, week))
 
 
-def safe_delete_stale_legacy(event, cat, data):
-    """Recognize only old imported classes absent on that day in the same PDF."""
+def safe_delete_stale_import(event, cat, data):
+    """Recognize obsolete imports before the matcher looks at titles alone."""
     week = data["week"]
     url = week.get("source_url", "")
     if (cat != "classes" or not PDF.fullmatch(url) or week["status"] != "verified"
             or not week["safe_for_deletions"] or data["ambiguities"]
             or event.get("locked") or event.get("recurrence")
             or event.get("recurringEventId") or event.get("attendees")
-            or not (event.get("organizer") or {}).get("self")
             or interval(event)[1] <= now() or not covered(event, week)):
         return False
 
@@ -78,7 +77,18 @@ def safe_delete_stale_legacy(event, cat, data):
     event_day = interval(event)[0].astimezone(MOSCOW).date().isoformat()
     subject = norm(event.get("summary"))
     same_subject = [e for e in data["events"] if norm(e["subject"]) == subject]
-    if any(e["date"] == event_day for e in same_subject):
+    old_source_id = source_id(event)
+    if (any(e["date"] == event_day for e in same_subject)
+            or (old_source_id and any(e["source_id"] == old_source_id for e in data["events"]))):
+        return False
+
+    # The service account can see a canonical marker where other clients
+    # expose an inline legacy description. Keep both paths narrowly scoped.
+    if safe_delete(event, week, data["ambiguities"]) and url in PDF.findall(description):
+        return any(e["calendar"] == cat and e["source_url"] == url
+                   and e.get("room") and norm(event.get("location")) == norm(e["room"])
+                   for e in same_subject)
+    if not (event.get("organizer") or {}).get("self"):
         return False
     return any(
         e["calendar"] == cat and e["source_url"] == url and e.get("teacher")
@@ -172,7 +182,7 @@ def plan(data, calendars, instant):
               and dt(week["window_start"]) <= interval(e)[0] < dt(week["window_end"])]
     remaining, operations = [], []
     for j, (cat, event) in enumerate(actual):
-        if safe_delete_stale_legacy(event, cat, data):
+        if safe_delete_stale_import(event, cat, data):
             operations.append(("delete", cat, event, None))
         else:
             remaining.append(j)
@@ -357,7 +367,7 @@ def run(apply):
                 continue
             if action in ("delete", "move"):
                 if not (safe_delete(event, week, data["ambiguities"])
-                        or (action == "delete" and safe_delete_stale_legacy(event, cat, data))):
+                        or (action == "delete" and safe_delete_stale_import(event, cat, data))):
                     raise RuntimeError("Deletion guard changed")
             if action in ("create", "move"):
                 calendar.create(lesson)
