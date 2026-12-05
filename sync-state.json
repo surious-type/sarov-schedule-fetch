@@ -104,16 +104,13 @@
   },
   "processed_weeks": {
     "2026-12-14/2026-12-19": {
-      "fingerprint": "506905872a4896b5de88dad1a5c9ba7149f9e2201eb93c7a7251307466f9fb2b",
+      "fingerprint": "7da3e65b6523631cbd250b5a0b58e3258571c3a3a46190b0d0a54b8735150362",
       "rules_version": "skt225-surious-v1",
       "status": "in_progress",
-      "checked_at": "2026-12-01T08:03:10.606935+00:00",
+      "checked_at": "2026-12-05T04:44:10.390088+00:00",
       "confirmed": [],
       "expected": 17,
-      "issues": [
-        "Operation failed: RuntimeError",
-        "Calendar classes DELETE HTTP 403"
-      ]
+      "issues": []
     },
     "2026-12-21/2026-12-26": {
       "fingerprint": "17a94d9d076346b32cd16bc26eae6d9ba99552dc472fa95d7fc83e77222ce869",
