@@ -35,6 +35,46 @@ class SyncTests(unittest.TestCase):
         self.assertFalse(managed(e))
         self.assertEqual(plan(data(), calendars(e), NOW), ([], [], 1))
 
+    def test_reconcile_imported_classes_on_wrong_day(self):
+        fixture = data()
+        fixture["week"]["source_url"] = URL
+        fixture["week"]["coverage"].append(
+            {"start": "2099-12-16T09:00:00+03:00", "end": "2099-12-16T20:05:00+03:00"})
+        afternoon = dict(LESSON, start="2099-12-14T15:00:00+03:00",
+                         end="2099-12-14T16:35:00+03:00", source_id="skt225-" + "b"*24)
+        seminar = dict(LESSON, subject=LESSON["subject"] + " (семинар)",
+                       start="2099-12-14T12:30:00+03:00", end="2099-12-14T14:05:00+03:00",
+                       source_id="skt225-" + "c"*24)
+        fixture["events"] += [afternoon, seminar]
+        old = [event(id=f"old-{hour}",
+                     start={"dateTime": f"2099-12-16T{hour}:30:00+03:00"},
+                     end={"dateTime": f"2099-12-16T{end_hour}:05:00+03:00"},
+                     description=f'{LESSON["teacher"]} Группа: СКТ-225 {URL}\n',
+                     organizer={"self": True})
+               for hour, end_hour in (("12", "14"), ("15", "17"))]
+        current_seminar = {**payload(seminar), "id": "seminar"}
+        personal = dict(old[0], id="personal", summary="Моя встреча")
+        ops, issues, count = plan(fixture, calendars(*old, current_seminar, personal), NOW)
+        self.assertEqual((issues, count), ([], 3))
+        self.assertCountEqual(
+            [(action, entry["id"] if entry else lesson["source_id"])
+             for action, _, entry, lesson in ops],
+            [("create", LESSON["source_id"]), ("create", afternoon["source_id"]),
+             ("delete", "old-12"), ("delete", "old-15")])
+        self.assertEqual(plan(fixture, calendars(event(), payload(afternoon),
+                                                  current_seminar, personal), NOW), ([], [], 3))
+        for changes in ({"description": old[0]["description"] + "Личная заметка"},
+                        {"description": old[0]["description"].replace("test.pdf", "other.pdf")},
+                        {"attendees": [{"email": "guest@example.com"}]},
+                        {"recurringEventId": "parent"}, {"organizer": {"self": False}}):
+            with self.subTest(changes=changes):
+                ops, issues, _ = plan(fixture, calendars(dict(old[0], **changes), current_seminar), NOW)
+                self.assertEqual(ops, [])
+                self.assertTrue(issues)
+        fixture["ambiguities"] = [{"code": "ambiguous"}]
+        ops, _, _ = plan(fixture, calendars(*old, current_seminar), NOW)
+        self.assertFalse(any(action == "delete" for action, *_ in ops))
+
     def test_create(self):
         self.assertEqual(plan(data(), calendars(), NOW)[0][0][0], "create")
 

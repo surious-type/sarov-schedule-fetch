@@ -8,8 +8,10 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 CATEGORIES = ("classes", "practice", "meetings")
+MOSCOW = ZoneInfo("Europe/Moscow")
 MARKER = "Группа: СКТ-225"
 PDF = re.compile(r"https://sarov\.msu\.ru/sites/default/files/[^\s<>]+\.pdf", re.I)
 
@@ -58,6 +60,32 @@ def safe_delete(event, week, ambiguities):
             and not event.get("recurrence") and interval(event)[1] > now()
             and week["safe_for_deletions"] is True and week["status"] == "verified"
             and not ambiguities and covered(event, week))
+
+
+def safe_delete_stale_legacy(event, cat, data):
+    """Recognize only old imported classes absent on that day in the same PDF."""
+    week = data["week"]
+    url = week.get("source_url", "")
+    if (cat != "classes" or not PDF.fullmatch(url) or week["status"] != "verified"
+            or not week["safe_for_deletions"] or data["ambiguities"]
+            or event.get("locked") or event.get("recurrence")
+            or event.get("recurringEventId") or event.get("attendees")
+            or not (event.get("organizer") or {}).get("self")
+            or interval(event)[1] <= now() or not covered(event, week)):
+        return False
+
+    description = event.get("description", "").rstrip("\r\n")
+    event_day = interval(event)[0].astimezone(MOSCOW).date().isoformat()
+    subject = norm(event.get("summary"))
+    same_subject = [e for e in data["events"] if norm(e["subject"]) == subject]
+    if any(e["date"] == event_day for e in same_subject):
+        return False
+    return any(
+        e["calendar"] == cat and e["source_url"] == url and e.get("teacher")
+        and bool(e.get("room")) and norm(event.get("location")) == norm(e["room"])
+        and description == f'{e["teacher"]} {MARKER} {url}'
+        for e in same_subject
+    )
 
 
 def choose_week(index, state, instant):
@@ -142,8 +170,13 @@ def plan(data, calendars, instant):
               if e.get("status") != "cancelled" and "dateTime" in e.get("start", {})
               and "dateTime" in e.get("end", {}) and interval(e)[1] > instant
               and dt(week["window_start"]) <= interval(e)[0] < dt(week["window_end"])]
-    remaining = list(range(len(actual)))
-    matched, conflicts, operations = {}, [], []
+    remaining, operations = [], []
+    for j, (cat, event) in enumerate(actual):
+        if safe_delete_stale_legacy(event, cat, data):
+            operations.append(("delete", cat, event, None))
+        else:
+            remaining.append(j)
+    matched, conflicts = {}, []
     blocked = set()
     # Resolve exact matches globally before source IDs, then unique subject.
     for phase in range(3):
@@ -322,8 +355,10 @@ def run(apply):
         for action, cat, event, lesson in operations:
             if lesson and dt(lesson["end"]) <= now() or event and interval(event)[1] <= now():
                 continue
-            if action in ("delete", "move") and not safe_delete(event, week, data["ambiguities"]):
-                raise RuntimeError("Deletion guard changed")
+            if action in ("delete", "move"):
+                if not (safe_delete(event, week, data["ambiguities"])
+                        or (action == "delete" and safe_delete_stale_legacy(event, cat, data))):
+                    raise RuntimeError("Deletion guard changed")
             if action in ("create", "move"):
                 calendar.create(lesson)
                 record["confirmed"].append({"action": "create", "calendar": lesson["calendar"], "source_id": lesson["source_id"]})
