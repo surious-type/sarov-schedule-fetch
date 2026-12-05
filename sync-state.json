@@ -120,32 +120,11 @@
       "issues": []
     },
     "2026-12-21/2026-12-26": {
-      "fingerprint": "17a94d9d076346b32cd16bc26eae6d9ba99552dc472fa95d7fc83e77222ce869",
+      "fingerprint": "5896b6d774181d290e875da6dc4dda764987b88d012a0ba31a5bbc095db80174",
       "rules_version": "skt225-surious-v1",
-      "status": "partial",
-      "checked_at": "2026-12-01T08:07:46.756124+00:00",
-      "confirmed": [
-        {
-          "action": "create",
-          "calendar": "classes",
-          "source_id": "skt225-a373481f72ea34ff05c02996"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-a1a6b8655d22a4e34166d5d9"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-ccab6a3fcba8ba721b7e5d57"
-        },
-        {
-          "action": "update",
-          "calendar": "classes",
-          "source_id": "skt225-23f58cf20300de3ffd64beec"
-        }
-      ],
+      "status": "in_progress",
+      "checked_at": "2026-12-05T14:43:18.245011+00:00",
+      "confirmed": [],
       "expected": 10,
       "issues": [
         "Ambiguous match: skt225-b6b6ff8c13e67a2102d30f40",
