@@ -198,8 +198,8 @@
     "2026-12-07/2026-12-12": {
       "fingerprint": "975290a4cd08df7302f039261b46abbd70d90eb82da8bd9e272a2fa2e3f7162a",
       "rules_version": "skt225-surious-v1",
-      "status": "verified",
-      "checked_at": "2026-12-06T03:30:20.688315+00:00",
+      "status": "in_progress",
+      "checked_at": "2026-12-07T14:14:02.324908+00:00",
       "confirmed": [
         {
           "action": "update",
@@ -207,7 +207,7 @@
           "source_id": "skt225-93def51573f76b5ec6f2ab52"
         }
       ],
-      "expected": 19,
+      "expected": 15,
       "issues": []
     }
   }
