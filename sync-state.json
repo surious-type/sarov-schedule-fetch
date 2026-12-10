@@ -189,18 +189,12 @@
       "issues": []
     },
     "2026-12-07/2026-12-12": {
-      "fingerprint": "eda4432036cca45d9fadce9825824fac141dd677ace78d6688deeaedbf56445c",
+      "fingerprint": "02514135af49430b80d5f3390a7c96fbbe1979baf1e7088811a659d6688a4973",
       "rules_version": "skt225-surious-v1",
-      "status": "partial",
-      "checked_at": "2026-12-08T03:48:56.922540+00:00",
-      "confirmed": [
-        {
-          "action": "create",
-          "calendar": "classes",
-          "source_id": "skt225-4249483e3cf28efd9a0dbebe"
-        }
-      ],
-      "expected": 15,
+      "status": "in_progress",
+      "checked_at": "2026-12-10T05:56:53.556504+00:00",
+      "confirmed": [],
+      "expected": 8,
       "issues": [
         "Unresolved extra in classes at 2026-12-12T07:45:00+00:00"
       ]
