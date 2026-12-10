@@ -192,8 +192,14 @@
       "fingerprint": "02514135af49430b80d5f3390a7c96fbbe1979baf1e7088811a659d6688a4973",
       "rules_version": "skt225-surious-v1",
       "status": "in_progress",
-      "checked_at": "2026-12-10T05:56:53.556504+00:00",
-      "confirmed": [],
+      "checked_at": "2026-12-10T05:56:56.456346+00:00",
+      "confirmed": [
+        {
+          "action": "update",
+          "calendar": "classes",
+          "source_id": "skt225-f145a84bd0d82132db05d50a"
+        }
+      ],
       "expected": 8,
       "issues": [
         "Unresolved extra in classes at 2026-12-12T07:45:00+00:00"
