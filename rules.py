@@ -39,5 +39,12 @@ class RuleDecision:
 
 
 def apply_skt225_rules(subject: str) -> RuleDecision:
-    title = EXCLUDED.get(normalize_subject(subject))
+    title = EXCLUDED.get(re.sub(r"^спецкурс\s+", "", normalize_subject(subject)))
     return RuleDecision(title is None, f"Дисциплина не назначена: {title}" if title else None)
+
+
+def slot_hold(start: str, subject: str) -> str | None:
+    for item in CONFIG.get("held_slots", []):
+        if item["start"] == start and normalize_subject(item["subject"]) == normalize_subject(subject):
+            return item["reason"]
+    return None
