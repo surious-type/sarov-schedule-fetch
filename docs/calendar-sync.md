@@ -1,16 +1,27 @@
-# Google Calendar: автоматическая синхронизация
+# Синхронизация календарей
 
-Workflow **Sync Google Calendar** использует опубликованный снимок schedule-data, закрепляет SHA и сверяет одну неделю. Запуск каждый час на 40-й минуте UTC, после публикации расписания. При ручном запуске по умолчанию dry-run. Плановая синхронизация календарей не запускается до явной установки ENABLE_CALENDAR_SYNC=true. Не требуется OpenAI API.
+Workflow **Sync Google Calendar** использует Google Workload Identity Federation.
+Настройте три разных календаря и секреты `CALENDAR_CLASSES`, `CALENDAR_PRACTICE`,
+`CALENDAR_MEETINGS`. Для плановой записи нужна переменная `ENABLE_CALENDAR_SYNC=true`.
+Не публикуйте значения секретов и токены.
 
-## Настройка
-1. В Google Cloud Console включите Google Calendar API, IAM Service Account Credentials API, Security Token Service API, IAM API и Cloud Resource Manager API. Создайте service account calendar-sync и Workload Identity Federation pool github-actions, OIDC provider github с issuer https://token.actions.githubusercontent.com и default audience. Mapping: google.subject=assertion.sub, attribute.repository_id=assertion.repository_id. Condition: assertion.repository_id == '1358192582' && assertion.repository_owner_id == '71967878' && assertion.ref == 'refs/heads/main'. На самом service account выдайте principalSet://iam.googleapis.com/projects/458257057808/locations/global/workloadIdentityPools/github-actions/attribute.repository_id/1358192582 роль roles/iam.workloadIdentityUser. Workflow использует google-github-actions/auth@v3 для временного OAuth access token, без JSON-ключа, без domain-wide delegation. Dry-run получает scope calendar.events.readonly, рабочий режим — calendar.events.
-2. В настройках каждого из трёх существующих Google Calendar поделитесь им с email service account с правом «Внесение изменений в мероприятия». Не предоставляйте доступ к primary. Если Google Workspace запрещает такое внешнее предоставление прав, не обходите ограничение: потребуется согласованная OAuth-конфигурация.
-3. В Settings → Secrets and variables → Actions добавьте три repository secrets: CALENDAR_CLASSES, CALENDAR_PRACTICE, CALENDAR_MEETINGS (соответствующие ID). Не размещайте их в Git или логах. Путь WIF provider и email service account указаны в workflow как несекретные идентификаторы; если они отличаются, исправьте workflow. Долгоживущие ключи не создавайте.
-4. После merge запустите Actions → Sync Google Calendar → Run workflow, apply=false. Убедитесь, что все три календаря доступны, ожидаемые действия корректны, нет неоднозначностей.
-5. Переведите старую задачу ChatGPT в режим мониторинга, чтобы исключить параллельные записи. Установите repository variable ENABLE_CALENDAR_SYNC=true. Запустите workflow вручную с apply=true и проверьте итоговый статус и sync-state.json. Затем запланированные запуски автоматически применяют изменения. Для аварийной остановки уберите переменную (плановые календарные записи прекратятся, ручной dry-run останется доступен).
+Ручной запуск через GitHub Actions с отключённым `apply` выдаёт только план.
+Для точечной проверки укажите понедельник в `week`; например, `2026-12-21`.
+Режим без записи использует read-only Google scope и не меняет контрольный файл.
+Для записи включите `apply` только после проверки плана.
 
-Состояние сохраняется в main: sync-state.json / processed_weeks; старые записи не удаляются, новые Google ID не записываются. Запись состояния условная по SHA, ошибки останавливают запуск. Прогресс после каждого подтверждённого изменения сохранён, повторный запуск сверяет фактические события заново. При конфликте SHA повторный запуск перечитывает актуальный файл. События без точных маркеров не удаляются; неоднозначные дубликаты требуют ручной проверки. Наличие участников не блокирует синхронизацию учебных событий: три выделенных календаря используются для личного расписания. Условия безопасного удаления сохраняются. Закрытые для редактирования события и целые серии не изменяются автоматически. Уведомления при записи отключены (sendUpdates=none).
+До записи сверяются курс, дата, группа, слоты и единая публикация в рамках недели.
+Уже совпадающие записи не переписываются ради метаданных. Новые записи сохраняют
+аудиторию, преподавателей, детали и признак онлайн; итог сверяется чтением.
+Сопоставление сначала проверяет точный предмет и время, затем ID управляемой
+записи, затем однозначный предмет. Неоднозначности блокируют удаления и переносы.
+Удаление допускается только для записей, созданных синхронизацией на основе API,
+в пределах подтверждённого непустого дня. Существующие записи без нового
+происхождения не удаляются. Контрольные точки будущих недель сохраняются в
+`sync-state.json`; прежняя история не используется как источник расписания.
 
-Проверки без доступа к Google: python -m unittest discover -s tests -p test_sync_calendar.py -v.
+Известные расхождения с опубликованным расписанием можно удержать по точному
+слоту в `rules.json`: запись не создаётся, и день не используется для удалений.
 
-Ссылки: https://developers.google.com/workspace/calendar/api/concepts/sharing ; https://developers.google.com/workspace/calendar/api/auth ; https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
+При ошибке API сначала проверьте дату и ответ официального сайта. Не заменяйте
+недоступный или неполный ответ пустым расписанием.

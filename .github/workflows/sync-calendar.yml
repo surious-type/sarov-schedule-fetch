@@ -1,15 +1,17 @@
 name: Sync Google Calendar
 on:
   pull_request:
-    paths:
-      - sync_calendar.py
-      - tests/test_sync_calendar.py
-      - .github/workflows/sync-calendar.yml
-      - rules.json
+  push:
+    branches: [main]
+    paths: ['*.py', 'requirements.txt', 'rules.json', 'tests/**', '.github/workflows/sync-calendar.yml']
   schedule:
     - cron: '40 * * * *'
   workflow_dispatch:
     inputs:
+      week:
+        description: Optional Monday (YYYY-MM-DD) for an explicit check
+        type: string
+        required: false
       apply:
         description: Apply calendar changes (requires ENABLE_CALENDAR_SYNC=true)
         type: boolean
@@ -27,9 +29,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -p test_sync_calendar.py -v
+      - run: python -m unittest discover -s tests -v
   sync:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.ENABLE_CALENDAR_SYNC == 'true'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'schedule' && vars.ENABLE_CALENDAR_SYNC == 'true'))
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -43,7 +45,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r requirements-calendar.txt
+      - run: python -m pip install -r requirements.txt
       - name: Check calendar configuration
         env:
           CALENDAR_CLASSES: ${{ secrets.CALENDAR_CLASSES }}
@@ -73,10 +75,14 @@ jobs:
           CALENDAR_PRACTICE: ${{ secrets.CALENDAR_PRACTICE }}
           CALENDAR_MEETINGS: ${{ secrets.CALENDAR_MEETINGS }}
           ENABLE_CALENDAR_SYNC: ${{ vars.ENABLE_CALENDAR_SYNC }}
+          SCHEDULE_WEEK: ${{ inputs.week }}
           APPLY_REQUEST: ${{ github.event_name == 'schedule' || inputs.apply }}
         run: |
-          if [ "$ENABLE_CALENDAR_SYNC" = "true" ] && [ "$APPLY_REQUEST" = "true" ]; then
-            python sync_calendar.py --apply
-          else
-            python sync_calendar.py
+          args=()
+          if [ -n "$SCHEDULE_WEEK" ]; then
+            args+=(--week "$SCHEDULE_WEEK")
           fi
+          if [ "$ENABLE_CALENDAR_SYNC" = "true" ] && [ "$APPLY_REQUEST" = "true" ]; then
+            args+=(--apply)
+          fi
+          python sync_calendar.py "${args[@]}"
