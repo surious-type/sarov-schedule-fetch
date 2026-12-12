@@ -217,13 +217,23 @@
       ]
     },
     "2026-12-14": {
-      "fingerprint": "6fba2aa73a1e1be2186719ff73825fed873969824970a9d3318a4bbfd9216bf4",
+      "fingerprint": "1fea078c2a628d30bacf8145bb37ff2ba63532f5774f010872a655cd42b3186c",
       "rules_version": "skt225-surious-v1",
-      "status": "verified",
-      "checked_at": "2026-12-12T06:09:56.647642+00:00",
+      "status": "in_progress",
+      "checked_at": "2026-12-12T22:44:14.224383+00:00",
       "confirmed": [],
       "expected": 17,
-      "issues": []
+      "issues": [
+        "Protected event: skt225-3d4d08f27f080a2fdd58bb23",
+        "Protected event: skt225-63b2fab9b6c1cde3d8689aab",
+        "Protected event: skt225-27d1af257a9e713bccdcd054",
+        "Protected event: skt225-e88074ec170ac834de674eda",
+        "Protected event: skt225-753f255ef0e22ae9f6e19370",
+        "Protected event: skt225-f67e1b5126452c4c8ce66901",
+        "Protected event: skt225-f193f50762fe4266f5512035",
+        "Protected event: skt225-57ce52805ba5e7dda1d45742",
+        "Protected event: skt225-a491672b0b21268971455ab0"
+      ]
     }
   }
 }
