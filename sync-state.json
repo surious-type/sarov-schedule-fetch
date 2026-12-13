@@ -234,6 +234,15 @@
         "Protected event: skt225-57ce52805ba5e7dda1d45742",
         "Protected event: skt225-a491672b0b21268971455ab0"
       ]
+    },
+    "2026-12-21": {
+      "fingerprint": "5bbdeb694c2c2f9b44b0f86c2b40b3088119b51b4b6d5c7b7b5bd9707052c9e0",
+      "rules_version": "skt225-surious-v1",
+      "status": "in_progress",
+      "checked_at": "2026-12-13T10:18:12.193679+00:00",
+      "confirmed": [],
+      "expected": 10,
+      "issues": []
     }
   }
 }
