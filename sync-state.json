@@ -219,14 +219,11 @@
     "2026-12-14": {
       "fingerprint": "1fea078c2a628d30bacf8145bb37ff2ba63532f5774f010872a655cd42b3186c",
       "rules_version": "skt225-surious-v1",
-      "status": "partial",
-      "checked_at": "2026-12-17T19:20:24.298899+00:00",
+      "status": "in_progress",
+      "checked_at": "2026-12-19T00:53:58.416107+00:00",
       "confirmed": [],
-      "expected": 7,
+      "expected": 3,
       "issues": [
-        "Protected event: skt225-e88074ec170ac834de674eda",
-        "Protected event: skt225-753f255ef0e22ae9f6e19370",
-        "Protected event: skt225-f67e1b5126452c4c8ce66901",
         "Protected event: skt225-f193f50762fe4266f5512035",
         "Protected event: skt225-57ce52805ba5e7dda1d45742",
         "Protected event: skt225-a491672b0b21268971455ab0"
